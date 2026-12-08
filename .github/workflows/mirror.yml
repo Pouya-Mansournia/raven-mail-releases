@@ -1,0 +1,39 @@
+# Copies a release (installers + checksums + notes) from the private source
+# repo into this public update repo, and keeps only the latest release here.
+# Run: Actions → mirror → Run workflow, enter the tag (e.g. v3.0.2).
+# Needs the secret SOURCE_TOKEN: a token that can read hossein2436/flux-mail.
+name: mirror
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Release tag, e.g. v3.0.2', required: true }
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download from source
+        env:
+          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN" || { echo "SOURCE_TOKEN secret is not set"; exit 1; }
+          mkdir out
+          gh release download "$TAG" -R hossein2436/flux-mail -D out
+          gh release view "$TAG" -R hossein2436/flux-mail --json body --jq .body > notes.md
+          ls -la out
+      - name: Publish here (latest only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          old=$(gh release list -R "$repo" --limit 100 --json tagName --jq '.[].tagName')
+          for t in $old; do [ "$t" = "$TAG" ] && gh release delete "$t" -R "$repo" --yes --cleanup-tag || true; done
+          gh release create "$TAG" -R "$repo" --draft --title "Raven Mail ${TAG#v}" --notes-file notes.md out/*
+          gh release edit "$TAG" -R "$repo" --draft=false --latest
+          for t in $old; do [ "$t" != "$TAG" ] && gh release delete "$t" -R "$repo" --yes --cleanup-tag || true; done
+          gh api "repos/$repo/releases/latest" --jq '.tag_name, (.assets[] | .name)'
