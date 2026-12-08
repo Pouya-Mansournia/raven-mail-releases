@@ -57,30 +57,6 @@ certutil -hashfile Raven.Mail-<version>-win-x64-UNSIGNED.exe SHA256   # Windows
 **Updates.** The app downloads updates only from this repository and checks each file's SHA-256
 checksum before installing it.
 
----
-
-## راهنمای فارسی
-
-**دانلود:** از [آخرین نسخه](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest) فایل مناسب سیستم‌تان را بگیرید:
-
-- **مک با تراشهٔ اپل (M1 تا M4):** فایل `arm64.dmg`
-- **مک اینتل:** فایل `x64.dmg`
-- **ویندوز:** فایل `.exe` (نصبی) یا `.zip` (بدون نصب)
-
-**نصب روی مک:** فایل DMG را باز کنید و Raven Mail را به پوشهٔ Applications بکشید. اگر بار اول پیام «cannot be opened» آمد، به **System Settings → Privacy & Security** بروید و **Open Anyway** را بزنید (یا روی اپ راست‌کلیک → **Open**).
-
-**نصب روی ویندوز:** فایل `.exe` را اجرا کنید. اگر پیام «Windows protected your PC» آمد، روی **More info** و بعد **Run anyway** بزنید (نسخهٔ ویندوز هنوز امضای دیجیتال ندارد).
-
-**به‌روزرسانی:**
-- نسخهٔ **3.0.2 و بعدتر** خودش از همین‌جا به‌روز می‌شود.
-- اگر **3.0.0 یا 3.0.1** دارید، یک بار آخرین نسخه را دستی نصب کنید.
-
-**ورود به ایمیل شرکت:** در صفحهٔ Company Exchange ایمیل، رمز و آدرس سرور را وارد کنید. اگر رمز درست است و باز خطا می‌دهد، در Advanced options نام کاربری ویندوز را به شکل `DOMAIN\username` وارد کنید.
-
-**امنیت و گواهی‌ها:**
-- **امضای دیجیتال:** فایل‌های نصبی هنوز گواهی امضای اپل یا ویندوز ندارند؛ برای همین سیستم بار اول هشدار می‌دهد. برای اطمینان از اصل بودن فایل، هش SHA-256 آن را با فایل `SHA256SUMS.txt` همان نسخه مقایسه کنید.
-- **گواهی سرور (TLS):** همهٔ اتصال‌ها حداقل با TLS 1.2 هستند و گواهی و نام سرور همیشه بررسی می‌شود. گواهی‌های نصب‌شده در سیستم (Keychain مک یا Certificate Store ویندوز) هم پذیرفته می‌شوند، پس گواهی داخلی شرکت که IT نصب کرده بدون کار اضافه کار می‌کند.
-- گزینهٔ «قبول هر گواهی» **وجود ندارد**. اگر گواهی سرور نامعتبر یا منقضی باشد اتصال برقرار نمی‌شود و باید IT آن را درست کند.
-- رمز عبور **فقط از طریق HTTPS** فرستاده می‌شود.
-- **اطلاعات روی سیستم:** دیتابیس ایمیل‌ها و فایل‌های پیوست رمزگذاری می‌شوند، کلید و رمزها در Keychain مک یا با DPAPI ویندوز نگه داشته می‌شوند. قفل اپ با Touch ID و تایمر بی‌فعالیتی در Settings → Security هست.
-- **به‌روزرسانی:** فقط از همین repo دانلود می‌شود و هش هر فایل قبل از نصب بررسی می‌شود.
+**Company Exchange sign-in:** enter your email, password and server address. If the password is
+correct but sign-in still fails, enter your Windows logon name as `DOMAIN\username` under
+**Advanced options**.
