@@ -42,7 +42,7 @@ Security** and click **Open Anyway** (or right-click the app → **Open**).
 - **Windows, from 3.0.8 on:** a copy installed with the `.exe` for your user only updates itself and opens again.
   The portable copy, and installs for all users, open the installer window.
 - **macOS:** the app downloads and checks the new version, then shows how to finish installing it.
-- The app always offers the latest version. Earlier releases stay on the Releases page.
+- Only the latest version is offered here.
 - **3.0.0 / 3.0.1** cannot see this repository: install the latest version manually **once**.
 
 ## Security
