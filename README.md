@@ -15,15 +15,15 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
-## What's new in 3.0.9
+## What's new in 3.1.0
 
-- **Forwarding includes the original files.** Earlier versions left them out. If you forwarded a message with
-  files from an earlier version, please send it again.
-- **Pictures inside the text** now reach recipients of replies and forwards.
-- **Attachments are easy to find:** listed at the top of each message, with file names on closed messages in a
-  conversation.
-- **Better search:** received and sent mail in every synced folder, suggestions while you type, and the filters
-  `from:`, `to:`, `subject:`, `in:`, `has:attachment` and `is:unread`.
+- **New message editor:** real formatting, colors, lists, links, pictures in the text, and Persian and English in
+  one message.
+- **Help me write:** describe an email and AI drafts it, or let it improve, shorten or translate what you wrote.
+  It needs an API key in Settings → AI.
+- **Colored labels and folders,** from the right-click menu. They are stored on your computer only.
+- **Faster new mail:** the Inbox no longer waits for other folders to sync.
+- **Fixes:** notification clicks and Reply, menu bar commands, and `mailto:` links work.
 
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
@@ -42,7 +42,7 @@ Security** and click **Open Anyway** (or right-click the app → **Open**).
 - **Windows, from 3.0.8 on:** a copy installed with the `.exe` for your user only updates itself and opens again.
   The portable copy, and installs for all users, open the installer window.
 - **macOS:** the app downloads and checks the new version, then shows how to finish installing it.
-- Only the latest version is offered here.
+- The app always offers the latest version. Earlier releases stay on the Releases page.
 - **3.0.0 / 3.0.1** cannot see this repository: install the latest version manually **once**.
 
 ## Security
