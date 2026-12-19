@@ -51,8 +51,8 @@ certutil -hashfile Raven.Mail-<version>-win-x64-UNSIGNED.exe SHA256   # Windows
 **Data on your computer.**
 - The mail database is **encrypted**; its key is kept in the macOS Keychain or protected by Windows DPAPI.
 - Cached attachments are encrypted too.
-- Passwords are stored in the macOS Keychain / Windows credential protection, never in plain files.
-- Optional app lock with Touch ID (macOS) and an inactivity timer (Settings → Security).
+- Passwords are stored in the encrypted database (macOS) or with Windows credential protection, never in plain files.
+- App lock with Touch ID (macOS) and an inactivity timer; since 3.0.5 it can be turned off (Settings → Security).
 
 **Updates.** The app downloads updates only from this repository and checks each file's SHA-256
 checksum before installing it.
