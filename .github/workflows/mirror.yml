@@ -1,7 +1,8 @@
 # Copies a release (installers + checksums + notes) from the private source
-# repo into this public update repo, and keeps only the latest release here.
+# repo into this public update repo. Earlier releases stay available here.
 # Runs automatically every 15 minutes: when the source repo has a newer latest
-# release than this repo, it is copied here. Can also be run manually with a tag.
+# release than this repo, it is copied here. Can also be run manually with a tag;
+# an older tag is added without becoming the latest release.
 # Needs the secret SOURCE_TOKEN: a token that can read hossein2436/flux-mail.
 name: mirror
 on:
@@ -44,7 +45,7 @@ jobs:
           gh release download "$TAG" -R hossein2436/flux-mail -D out
           gh release view "$TAG" -R hossein2436/flux-mail --json body --jq .body > notes.md
           ls -la out
-      - name: Publish here (latest only)
+      - name: Publish here
         if: steps.pick.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,9 +53,13 @@ jobs:
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
-          old=$(gh release list -R "$repo" --limit 100 --json tagName --jq '.[].tagName')
-          for t in $old; do [ "$t" = "$TAG" ] && gh release delete "$t" -R "$repo" --yes --cleanup-tag || true; done
+          here=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null || true)
+          # Only a version at least as new as the current one may become "latest":
+          # the app offers whatever is marked latest.
+          latest=true
+          if [ -n "$here" ] && [ "$(printf '%s\n%s\n' "$here" "$TAG" | sort -V | tail -1)" != "$TAG" ]; then latest=false; fi
+          # Re-copying a tag replaces that release only; others are never touched.
+          if gh release view "$TAG" -R "$repo" >/dev/null 2>&1; then gh release delete "$TAG" -R "$repo" --yes --cleanup-tag; fi
           gh release create "$TAG" -R "$repo" --draft --title "Raven Mail ${TAG#v}" --notes-file notes.md out/*
-          gh release edit "$TAG" -R "$repo" --draft=false --latest
-          for t in $old; do [ "$t" != "$TAG" ] && gh release delete "$t" -R "$repo" --yes --cleanup-tag || true; done
+          gh release edit "$TAG" -R "$repo" --draft=false --latest=$latest
           gh api "repos/$repo/releases/latest" --jq '.tag_name, (.assets[] | .name)'
