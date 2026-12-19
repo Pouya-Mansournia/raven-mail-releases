@@ -15,6 +15,18 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.0.9
+
+- **Forwarding includes the original files.** Earlier versions left them out. If you forwarded a message with
+  files from an earlier version, please send it again.
+- **Pictures inside the text** now reach recipients of replies and forwards.
+- **Attachments are easy to find:** listed at the top of each message, with file names on closed messages in a
+  conversation.
+- **Better search:** received and sent mail in every synced folder, suggestions while you type, and the filters
+  `from:`, `to:`, `subject:`, `in:`, `has:attachment` and `is:unread`.
+
+[Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
+
 ## Install
 
 **macOS:** open the DMG and drag **Raven Mail** into **Applications**. The first time, macOS may say
@@ -26,7 +38,11 @@ Security** and click **Open Anyway** (or right-click the app → **Open**).
 
 ## Updates
 
-- **3.0.2 and later** check this repository and update themselves (Settings → Check for Updates).
+- **3.0.2 and later** check this repository: Settings → About → **Check for Updates**.
+- **Windows, from 3.0.8 on:** a copy installed with the `.exe` for your user only updates itself and opens again.
+  The portable copy, and installs for all users, open the installer window.
+- **macOS:** the app downloads and checks the new version, then shows how to finish installing it.
+- Only the latest version is offered here.
 - **3.0.0 / 3.0.1** cannot see this repository: install the latest version manually **once**.
 
 ## Security
