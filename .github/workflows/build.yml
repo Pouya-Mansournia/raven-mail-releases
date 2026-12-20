@@ -48,7 +48,7 @@ jobs:
       - name: Build and test
         run: |
           npm run build > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
-          grep -oE "^(PASS|FAIL)  .{16}|[0-9]+/[0-9]+ suites passed|verification passed" "$RUNNER_TEMP/log" || true
+          grep -oE "^(PASS|FAIL)  .{16}|^      [a-z].{0,200}|[0-9]+/[0-9]+ suites passed|verification passed" "$RUNNER_TEMP/log" || true
           exit $code
       - name: Native helpers
         run: |
@@ -73,7 +73,7 @@ jobs:
         run: |
           npm run typecheck > "$RUNNER_TEMP/log" 2>&1
           node scripts/run-tests.cjs > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
-          grep -oE "^(PASS|FAIL)  .{16}|[0-9]+/[0-9]+ suites passed" "$RUNNER_TEMP/log" || true
+          grep -oE "^(PASS|FAIL)  .{16}|^      [a-z].{0,200}|[0-9]+/[0-9]+ suites passed" "$RUNNER_TEMP/log" || true
           exit $code
       - name: Package
         run: |
