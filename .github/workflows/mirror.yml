@@ -33,6 +33,8 @@ jobs:
           [ -n "$tag" ] || tag=$(GH_TOKEN="$SRC_TOKEN" gh api repos/hossein2436/flux-mail/releases/latest --jq .tag_name)
           here=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)
           if [ -z "$INPUT_TAG" ] && [ "$tag" = "$here" ]; then echo "up to date ($tag)"; tag=""; fi
+          # This repo can be ahead when a release was built here (build.yml).
+          if [ -z "$INPUT_TAG" ] && [ -n "$tag" ] && [ -n "$here" ] && [ "$(printf '%s\n%s\n' "$here" "$tag" | sort -V | tail -1)" = "$here" ]; then echo "already newer ($here)"; tag=""; fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: Download from source
         if: steps.pick.outputs.tag != ''

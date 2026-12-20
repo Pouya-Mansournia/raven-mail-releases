@@ -1,0 +1,109 @@
+# Builds, tests and publishes a Raven Mail release directly in this repo, for
+# when the source repo cannot run its own workflow. Manual start only.
+# The source is private: SOURCE_TOKEN is used for checkout alone, is never
+# stored on the runner, and command output is kept out of this public log.
+# Installers pass between jobs through a draft release, visible to maintainers only.
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: 'Full commit SHA in the source repo', required: true }
+concurrency:
+  group: build
+  cancel-in-progress: false
+permissions:
+  contents: write
+env:
+  STAGING: staging-build
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', REF: '${{ inputs.ref }}' }
+        run: |
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]] || { echo "ref must be a full commit SHA"; exit 1; }
+          gh release delete "$STAGING" -R "$GITHUB_REPOSITORY" --yes 2>/dev/null || true
+          gh release create "$STAGING" -R "$GITHUB_REPOSITORY" --draft --title "$STAGING" --notes "Temporary build files."
+  macos:
+    needs: prepare
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hossein2436/flux-mail
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: '22' }
+      - &install
+        name: Install
+        run: |
+          npm ci --ignore-scripts > "$RUNNER_TEMP/log" 2>&1
+          node node_modules/electron/install.js >> "$RUNNER_TEMP/log" 2>&1
+      - name: Build and test
+        run: |
+          npm run build > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
+          grep -oE "^(PASS|FAIL)  .{16}|[0-9]+/[0-9]+ suites passed|verification passed" "$RUNNER_TEMP/log" || true
+          exit $code
+      - name: Native helpers
+        run: |
+          npm run bridge > "$RUNNER_TEMP/log" 2>&1
+          bash scripts/build-auth-bridge.sh >> "$RUNNER_TEMP/log" 2>&1
+          for b in eventkit-bridge keychain-bridge auth-bridge; do test -x "native/bin/$b" || { echo "missing $b"; exit 1; }; done
+      - name: Package
+        run: npx electron-builder --mac dmg --arm64 --x64 --publish never > "$RUNNER_TEMP/log" 2>&1
+      - name: Stage installers
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release upload "$STAGING" -R "$GITHUB_REPOSITORY" --clobber release/*.dmg
+  windows:
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Test
+        run: |
+          npm run typecheck > "$RUNNER_TEMP/log" 2>&1
+          node scripts/run-tests.cjs > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
+          grep -oE "^(PASS|FAIL)  .{16}|[0-9]+/[0-9]+ suites passed" "$RUNNER_TEMP/log" || true
+          exit $code
+      - name: Package
+        run: |
+          npx electron-vite build > "$RUNNER_TEMP/log" 2>&1
+          npx electron-builder --win nsis zip --x64 --publish never >> "$RUNNER_TEMP/log" 2>&1
+      - name: Update an installed copy of the published version
+        shell: pwsh
+        run: ./scripts/test-windows-update.ps1
+      - name: Stage installers
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release upload "$STAGING" -R "$GITHUB_REPOSITORY" --clobber release/*.exe release/*.zip
+  publish:
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - name: Publish here
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version"); tag="v$version"
+          notes="docs/release/notes-v$version.md"; test -f "$notes"
+          gh release download "$STAGING" -R "$GITHUB_REPOSITORY" -D dist
+          mkdir out
+          # GitHub turns spaces into dots; rename first so SHA256SUMS matches asset names.
+          for f in dist/*.dmg dist/*.exe dist/*.zip; do b=$(basename "$f"); cp "$f" "out/${b// /.}"; done
+          for s in arm64.dmg x64.dmg win-x64-UNSIGNED.exe win-x64-UNSIGNED.zip; do test -f "out/Raven.Mail-$version-$s"; done
+          (cd out && sha256sum *.dmg *.exe *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          # A published version is never replaced.
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --title "Raven Mail $version" --notes-file "$notes" out/*
+          gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release delete "$STAGING" -R "$GITHUB_REPOSITORY" --yes
