@@ -15,6 +15,14 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.1.1
+
+- **Calendar fixes:** Find a time works again after an account was re-added, and dragging a meeting to a new time works.
+- **Moving a meeting emails the guests** after you confirm, and shows who accepted.
+- **Web addresses in plain text are links.**
+- **Logo in your signature,** in Settings → Accounts.
+- Switching between light and dark changes the whole window at once.
+
 ## What's new in 3.1.0
 
 - **New message editor:** real formatting, colors, lists, links, pictures in the text, and Persian and English in
