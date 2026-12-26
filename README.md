@@ -15,6 +15,12 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.1.5
+
+- **Windows:** a click on the icon next to the clock opens Raven; the unread badge on the taskbar comes back by itself when Windows drops it; smaller dots.
+- Busy people are listed by full name when you plan a meeting.
+- A selected folder keeps its icon color, and the chosen section is easier to read in the dark theme.
+
 ## What's new in 3.1.4
 
 - **Windows:** unread mail on the icon next to the clock as well as the taskbar, as a dot, a number or nothing (Settings → General).
