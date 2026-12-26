@@ -15,6 +15,12 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.1.3
+
+- **Edit repeating meetings:** change, move or cancel one date, this and the following dates, or the whole series, on ActiveSync accounts too.
+- **Change how a meeting repeats,** including rules such as the second Tuesday of the month.
+- Fixes: nameless meetings at the current time, text and icons that did not line up, unreadable dropdown lists in the dark theme on Windows.
+
 ## What's new in 3.1.2
 
 - **Repeating meetings:** daily, weekly, every workday, monthly, yearly or a custom rule.
@@ -22,14 +28,6 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 - **Unread mail in the Mac menu bar,** with the newest messages one click away.
 - **Windows:** app lock with Windows Hello, an unread dot on the taskbar, meetings and mail next to the clock.
 - New Mail / Calendar / Contacts switcher, with shortcut hints.
-
-## What's new in 3.1.1
-
-- **Calendar fixes:** Find a time works again after an account was re-added, and dragging a meeting to a new time works.
-- **Moving a meeting emails the guests** after you confirm, and shows who accepted.
-- **Web addresses in plain text are links.**
-- **Logo in your signature,** in Settings → Accounts.
-- Switching between light and dark changes the whole window at once.
 
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
