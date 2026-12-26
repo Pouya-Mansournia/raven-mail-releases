@@ -15,6 +15,12 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.1.4
+
+- **Windows:** unread mail on the icon next to the clock as well as the taskbar, as a dot, a number or nothing (Settings → General).
+- Half-hour meetings one after another no longer cover each other in the calendar.
+- Every dialog dims and blurs the page behind it, and closes with Escape or a click outside.
+
 ## What's new in 3.1.3
 
 - **Edit repeating meetings:** change, move or cancel one date, this and the following dates, or the whole series, on ActiveSync accounts too.
