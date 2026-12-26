@@ -15,6 +15,14 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
+## What's new in 3.1.2
+
+- **Repeating meetings:** daily, weekly, every workday, monthly, yearly or a custom rule.
+- **Working hours** and a **fixed time zone,** in Settings → General.
+- **Unread mail in the Mac menu bar,** with the newest messages one click away.
+- **Windows:** app lock with Windows Hello, an unread dot on the taskbar, meetings and mail next to the clock.
+- New Mail / Calendar / Contacts switcher, with shortcut hints.
+
 ## What's new in 3.1.1
 
 - **Calendar fixes:** Find a time works again after an account was re-added, and dragging a meeting to a new time works.
@@ -22,16 +30,6 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 - **Web addresses in plain text are links.**
 - **Logo in your signature,** in Settings → Accounts.
 - Switching between light and dark changes the whole window at once.
-
-## What's new in 3.1.0
-
-- **New message editor:** real formatting, colors, lists, links, pictures in the text, and Persian and English in
-  one message.
-- **Help me write:** describe an email and AI drafts it, or let it improve, shorten or translate what you wrote.
-  It needs an API key in Settings → AI.
-- **Colored labels and folders,** from the right-click menu. They are stored on your computer only.
-- **Faster new mail:** the Inbox no longer waits for other folders to sync.
-- **Fixes:** notification clicks and Reply, menu bar commands, and `mailto:` links work.
 
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
