@@ -11,7 +11,13 @@ jobs:
   icons:
     strategy:
       fail-fast: false
-      matrix: { os: [windows-2025, windows-2022] }
+      matrix:
+        include:
+          - { os: windows-2025, variant: plain-100 }
+          - { os: windows-2025, variant: labels-100 }
+          - { os: windows-2025, variant: labels-125 }
+          - { os: windows-2025, variant: labels-150 }
+          - { os: windows-2022, variant: labels-100 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -35,13 +41,14 @@ jobs:
           npx electron-vite build > "$RUNNER_TEMP/log" 2>&1
           npx electron-builder --win dir --x64 --publish never >> "$RUNNER_TEMP/log" 2>&1
       - name: Use the app
+        env: { VARIANT: '${{ matrix.variant }}' }
         run: |
           node scripts/windows-icons.mjs "$RUNNER_TEMP/shots" > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
           grep -oE "^ok .{0,60}|^Windows [0-9.]+|^Error: .{0,160}" "$RUNNER_TEMP/log" || true
           exit $code
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: 'shots-${{ matrix.os }}', path: '${{ runner.temp }}/shots', retention-days: 3 }
+        with: { name: 'shots-${{ matrix.os }}-${{ matrix.variant }}', path: '${{ runner.temp }}/shots', retention-days: 3 }
   tests:
     strategy:
       fail-fast: false
