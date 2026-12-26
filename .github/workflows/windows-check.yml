@@ -8,24 +8,18 @@ permissions:
   contents: read
 defaults: { run: { shell: bash } }
 jobs:
-  icons:
+  repeat:
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { os: windows-2025, variant: plain-100 }
-          - { os: windows-2025, variant: labels-100 }
-          - { os: windows-2025, variant: labels-125 }
-          - { os: windows-2025, variant: labels-150 }
-          - { os: windows-2022, variant: labels-100 }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+      matrix: { ref: [29985777437d5432759b840bb021ee548330cb6c, windows-badge], n: [1, 2, 3, 4, 5] }
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hossein2436/flux-mail
-          ref: windows-badge
+          ref: ${{ matrix.ref }}
           token: ${{ secrets.SOURCE_TOKEN }}
           persist-credentials: false
       - &node
@@ -36,31 +30,11 @@ jobs:
         run: |
           npm ci --ignore-scripts > "$RUNNER_TEMP/log" 2>&1
           node node_modules/electron/install.js >> "$RUNNER_TEMP/log" 2>&1
-      - name: Package
+      - name: Window test, twice
         run: |
-          npx electron-vite build > "$RUNNER_TEMP/log" 2>&1
-          npx electron-builder --win dir --x64 --publish never >> "$RUNNER_TEMP/log" 2>&1
-      - name: Use the app
-        env: { VARIANT: '${{ matrix.variant }}' }
-        run: |
-          node scripts/windows-icons.mjs "$RUNNER_TEMP/shots" > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
-          grep -oE "^ok .{0,60}|^Windows [0-9.]+|^Error: .{0,160}" "$RUNNER_TEMP/log" || true
-          exit $code
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: 'shots-${{ matrix.os }}-${{ matrix.variant }}', path: '${{ runner.temp }}/shots', retention-days: 3 }
-  tests:
-    strategy:
-      fail-fast: false
-      matrix: { part: [1, 2, 3] }
-    runs-on: windows-latest
-    timeout-minutes: 30
-    steps:
-      - *checkout
-      - *node
-      - *install
-      - name: Test
-        run: |
-          node scripts/run-tests.cjs --part=${{ matrix.part }}/3 > "$RUNNER_TEMP/log" 2>&1 && code=0 || code=$?
-          grep -oE "^(PASS|FAIL)  .{16}|^      [a-z].{0,200}|[0-9]+/[0-9]+ suites passed" "$RUNNER_TEMP/log" || true
-          exit $code
+          bad=0
+          for i in 1 2; do
+            node_modules/electron/dist/electron.exe tests/html/app-check.cjs > "$RUNNER_TEMP/log" 2>&1 || bad=1
+            grep -aE "App.*(passed|failed)|selected section|busy people|^ *'?rgb|^[+-] |!==" "$RUNNER_TEMP/log" | cut -c1-200 || true
+          done
+          exit $bad
