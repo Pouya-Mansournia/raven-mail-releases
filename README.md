@@ -1,4 +1,4 @@
-# Raven Mail — Downloads
+# Raven Mail Downloads
 
 Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
@@ -8,10 +8,10 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 | System | File |
 |---|---|
-| macOS — Apple Silicon (M1/M2/M3/M4) | `Raven.Mail-<version>-arm64.dmg` |
-| macOS — Intel | `Raven.Mail-<version>-x64.dmg` |
-| Windows 10/11 — installer | `Raven.Mail-<version>-win-x64-UNSIGNED.exe` |
-| Windows 10/11 — portable | `Raven.Mail-<version>-win-x64-UNSIGNED.zip` |
+| macOS for Apple Silicon (M1/M2/M3/M4) | `Raven.Mail-<version>-arm64.dmg` |
+| macOS for Intel | `Raven.Mail-<version>-x64.dmg` |
+| Windows 10/11 (installer) | `Raven.Mail-<version>-win-x64-UNSIGNED.exe` |
+| Windows 10/11 (portable) | `Raven.Mail-<version>-win-x64-UNSIGNED.zip` |
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
@@ -61,10 +61,10 @@ certutil -hashfile Raven.Mail-<version>-win-x64-UNSIGNED.exe SHA256   # Windows
 - Passwords are **sent only over HTTPS**, never over plain `http://`.
 
 **Data on your computer.**
-- The mail database is **encrypted**; its key is kept in the macOS Keychain or protected by Windows DPAPI.
+- The mail database is **encrypted**. The key is kept in the macOS Keychain or protected by Windows DPAPI.
 - Cached attachments are encrypted too.
 - Passwords are stored in the encrypted database (macOS) or with Windows credential protection, never in plain files.
-- App lock with Touch ID (macOS) and an inactivity timer; since 3.0.5 it can be turned off (Settings → Security).
+- App lock supports Touch ID on macOS and has an inactivity timer. Since 3.0.5, you can turn off app lock in Settings → Security.
 
 **Updates.** The app downloads updates only from this repository and checks each file's SHA-256
 checksum before installing it.
