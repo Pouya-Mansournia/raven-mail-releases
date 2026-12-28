@@ -21,32 +21,6 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 - Choose the accounts and permissions for each app. Raven asks for approval before sending a message or changing a meeting.
 - Raven Mail must be open and unlocked. ChatGPT connects through a local Codex or Work chat in the desktop app.
 
-## What's new in 3.1.5
-
-- **Windows:** a click on the icon next to the clock opens Raven; the unread badge on the taskbar comes back by itself when Windows drops it; smaller dots.
-- Busy people are listed by full name when you plan a meeting.
-- A selected folder keeps its icon color, and the chosen section is easier to read in the dark theme.
-
-## What's new in 3.1.4
-
-- **Windows:** unread mail on the icon next to the clock as well as the taskbar, as a dot, a number or nothing (Settings → General).
-- Half-hour meetings one after another no longer cover each other in the calendar.
-- Every dialog dims and blurs the page behind it, and closes with Escape or a click outside.
-
-## What's new in 3.1.3
-
-- **Edit repeating meetings:** change, move or cancel one date, this and the following dates, or the whole series, on ActiveSync accounts too.
-- **Change how a meeting repeats,** including rules such as the second Tuesday of the month.
-- Fixes: nameless meetings at the current time, text and icons that did not line up, unreadable dropdown lists in the dark theme on Windows.
-
-## What's new in 3.1.2
-
-- **Repeating meetings:** daily, weekly, every workday, monthly, yearly or a custom rule.
-- **Working hours** and a **fixed time zone,** in Settings → General.
-- **Unread mail in the Mac menu bar,** with the newest messages one click away.
-- **Windows:** app lock with Windows Hello, an unread dot on the taskbar, meetings and mail next to the clock.
-- New Mail / Calendar / Contacts switcher, with shortcut hints.
-
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
 ## Install
