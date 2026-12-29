@@ -50,7 +50,7 @@ jobs:
       - name: Test and build
         run: |
           npm run build > "$RUNNER_TEMP/build.log" 2>&1 && code=0 || code=$?
-          grep -E '^(PASS|FAIL)  |^      (Webmail test timed out|Error:|AssertionError)|^[0-9]+/[0-9]+ suites passed|verification passed' "$RUNNER_TEMP/build.log" || true
+          grep -E '^(PASS|FAIL)  |^      (Webmail test timed out|Error:|AssertionError)|^[0-9]+/[0-9]+ suites passed|verification passed|✗|error during build' "$RUNNER_TEMP/build.log" || true
           exit "$code"
       - name: Package
         run: npx electron-builder --win nsis zip --x64 --publish never > "$RUNNER_TEMP/package.log" 2>&1
