@@ -1,0 +1,78 @@
+name: Windows release assets
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Full commit SHA in the source repository
+        required: true
+      tag:
+        description: Existing public release tag
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Validate release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$REF" =~ ^[0-9a-f]{40}$ && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: hossein2436/flux-mail
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Verify the released source and install dependencies
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "$TAG"
+          # Changes to tests can be used to validate an existing release.
+          git diff --quiet "$TAG" HEAD -- src native build package.json package-lock.json electron-builder.yml electron.vite.config.ts
+          npm ci --ignore-scripts > "$RUNNER_TEMP/install.log" 2>&1
+          node node_modules/electron/install.js >> "$RUNNER_TEMP/install.log" 2>&1
+      - name: Test and build
+        run: |
+          npm run build > "$RUNNER_TEMP/build.log" 2>&1 && code=0 || code=$?
+          grep -E '^(PASS|FAIL)  |^      (Webmail test timed out|Error:|AssertionError)|^[0-9]+/[0-9]+ suites passed|verification passed' "$RUNNER_TEMP/build.log" || true
+          exit "$code"
+      - name: Package
+        run: npx electron-builder --win nsis zip --x64 --publish never > "$RUNNER_TEMP/package.log" 2>&1
+      - name: Verify fresh Windows installation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Get-ChildItem release -Filter '*win-x64-UNSIGNED.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'Missing Windows installer.' }
+          $process = Start-Process $installer.FullName -ArgumentList '/S' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer exited with $($process.ExitCode)." }
+          $app = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Raven Mail.exe' | Select-Object -First 1
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if (-not $app -or $app.VersionInfo.ProductVersion -notlike "$version*") { throw 'Installed version mismatch.' }
+          $run = Start-Process $app.FullName -PassThru
+          Start-Sleep -Seconds 8
+          if ($run.HasExited) { throw 'Raven Mail did not stay running.' }
+          Stop-Process -Name 'Raven Mail' -Force
+      - name: Stage Windows installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          stage="staging-windows-$TAG-$GITHUB_RUN_ID"
+          gh release create "$stage" -R "$GITHUB_REPOSITORY" --draft --title "$stage" --notes "Verified Windows files for $TAG." release/*win-x64-UNSIGNED.exe release/*win-x64-UNSIGNED.zip
