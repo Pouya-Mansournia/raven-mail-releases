@@ -15,11 +15,11 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
-## What's new in 3.2.0
+## What's new in 3.2.1
 
-- Connect Claude Desktop, ChatGPT or Cursor under **Settings → AI apps** to find messages, draft replies and plan meetings.
-- Choose the accounts and permissions for each app. Raven asks for approval before sending a message or changing a meeting.
-- Raven Mail must be open and unlocked. ChatGPT connects through a local Codex or Work chat in the desktop app.
+- Company Exchange setup explains when a web sign-in or firewall blocks mailbox sync.
+- Open company webmail in a separate Raven window, subject to your company's browser policy.
+- Select your last email address from the suggestion in the Email field.
 
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
