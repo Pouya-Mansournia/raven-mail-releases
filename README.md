@@ -15,11 +15,12 @@ Mail, Calendar and Contacts for Company Exchange, Microsoft 365, Gmail and IMAP.
 
 `SHA256SUMS.txt` lists the checksum of every file.
 
-## What's new in 3.2.1
+## What's new in 3.3.0
 
-- Company Exchange setup explains when a web sign-in or firewall blocks mailbox sync.
-- Open company webmail in a separate Raven window, subject to your company's browser policy.
-- Select your last email address from the suggestion in the Email field.
+- **Gmail** with an app password. **Google Calendar and Contacts** are optional: switch each one on or off in Settings, Accounts.
+- **Signature editor** with formatting, colors, links and pictures.
+- Clearer Microsoft 365 sign-in page.
+- Fix: sending from IMAP accounts failed with "No recipients defined".
 
 [Full release notes →](https://github.com/Pouya-Mansournia/raven-mail-releases/releases/latest)
 
